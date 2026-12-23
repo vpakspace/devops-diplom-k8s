@@ -1,5 +1,7 @@
-# Ingress-контроллер: по поду на каждом worker'е, порт 80 ноды → Traefik.
-# Снаружи трафик приносит сетевой балансировщик Yandex Cloud (создаёт Terraform).
+# Ingress-контроллер на control plane: порт 80 ноды → Traefik. Только у этой ноды есть
+# статический публичный адрес, и она не прерываемая. Сетевой балансировщик перед
+# worker'ами пробовали: на его адресе терялась часть внешних соединений
+# (замеры — infra/logs/09_nlb_diagnostics.log в репозитории инфраструктуры).
 deployment:
   kind: DaemonSet
 
@@ -11,7 +13,12 @@ updateStrategy:
     maxSurge: 0
 
 nodeSelector:
-  node-role.kubernetes.io/worker: ""
+  node-role.kubernetes.io/control-plane: ""
+
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
 
 ports:
   web:

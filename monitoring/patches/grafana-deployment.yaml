@@ -13,6 +13,11 @@ spec:
               value: "%(protocol)s://%(domain)s/grafana/"
             - name: GF_SERVER_SERVE_FROM_SUB_PATH
               value: "true"
+            # Grafana 13.2 при старте обновляет встроенные плагины из интернета. На
+            # read-only файловой системе обновление падает и оставляет Grafana без
+            # плагина Prometheus: дашборды есть, а данных на них нет.
+            - name: GF_PLUGINS_PREINSTALL_DISABLED
+              value: "true"
             - name: GF_SECURITY_ADMIN_USER
               valueFrom:
                 secretKeyRef: {name: grafana-admin, key: admin-user}
@@ -30,6 +35,11 @@ spec:
             httpGet:
               path: /grafana/api/health
               port: http
+          # С лимитами kube-prometheus (512 МиБ, 200m CPU) Grafana 13 убивалась по
+          # памяти (OOMKilled), когда открывали несколько тяжёлых дашбордов подряд.
+          resources:
+            requests: {cpu: 100m, memory: 300Mi}
+            limits: {cpu: "1", memory: 1Gi}
         # Учётная запись только на просмотр — для проверяющего. Grafana хранит пользователей
         # в emptyDir, поэтому после пересоздания пода sidecar заводит её заново.
         - name: viewer-user
