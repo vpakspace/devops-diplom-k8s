@@ -1,0 +1,213 @@
+
+=== Traefik
+Release "traefik" has been upgraded. Happy Helming!
+NAME: traefik
+LAST DEPLOYED: Wed Dec 23 17:09:38 2026
+NAMESPACE: traefik
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+traefik with docker.io/traefik:v3.8.2 has been deployed successfully on traefik namespace!
+
+=== Namespace app и права деплоера
+namespace/app unchanged
+serviceaccount/deployer unchanged
+role.rbac.authorization.k8s.io/deployer unchanged
+rolebinding.rbac.authorization.k8s.io/deployer unchanged
+namespace/app unchanged
+
+=== CRD мониторинга
+namespace/monitoring serverside-applied
+customresourcedefinition.apiextensions.k8s.io/alertmanagerconfigs.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/alertmanagers.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/podmonitors.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/probes.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheusagents.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheuses.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheusrules.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/scrapeconfigs.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/servicemonitors.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/thanosrulers.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheuses.monitoring.coreos.com condition met
+customresourcedefinition.apiextensions.k8s.io/alertmanagers.monitoring.coreos.com condition met
+customresourcedefinition.apiextensions.k8s.io/servicemonitors.monitoring.coreos.com condition met
+customresourcedefinition.apiextensions.k8s.io/prometheusrules.monitoring.coreos.com condition met
+
+=== Пароли Grafana
+secret/grafana-admin unchanged
+пароль для viewer сгенерирован и сохранён в /home/vladspace/.yc/diplom/grafana-viewer-password
+secret/grafana-viewer created
+пароль для prometheus сгенерирован и сохранён в /home/vladspace/.yc/diplom/grafana-metrics-password
+secret/grafana-metrics created
+
+=== kube-prometheus
+namespace/monitoring serverside-applied
+customresourcedefinition.apiextensions.k8s.io/alertmanagerconfigs.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/alertmanagers.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/podmonitors.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/probes.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheusagents.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheuses.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/prometheusrules.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/scrapeconfigs.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/servicemonitors.monitoring.coreos.com serverside-applied
+customresourcedefinition.apiextensions.k8s.io/thanosrulers.monitoring.coreos.com serverside-applied
+serviceaccount/alertmanager-main serverside-applied
+serviceaccount/blackbox-exporter serverside-applied
+serviceaccount/grafana serverside-applied
+serviceaccount/kube-state-metrics serverside-applied
+serviceaccount/node-exporter serverside-applied
+serviceaccount/prometheus-adapter serverside-applied
+serviceaccount/prometheus-k8s serverside-applied
+serviceaccount/prometheus-operator serverside-applied
+role.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+role.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+role.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+role.rbac.authorization.k8s.io/prometheus-k8s-config serverside-applied
+clusterrole.rbac.authorization.k8s.io/blackbox-exporter serverside-applied
+clusterrole.rbac.authorization.k8s.io/kube-state-metrics serverside-applied
+clusterrole.rbac.authorization.k8s.io/node-exporter serverside-applied
+clusterrole.rbac.authorization.k8s.io/prometheus-adapter serverside-applied
+clusterrole.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+clusterrole.rbac.authorization.k8s.io/prometheus-operator serverside-applied
+clusterrole.rbac.authorization.k8s.io/resource-metrics-server-resources serverside-applied
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader serverside-applied
+rolebinding.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+rolebinding.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+rolebinding.rbac.authorization.k8s.io/resource-metrics-auth-reader serverside-applied
+rolebinding.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+rolebinding.rbac.authorization.k8s.io/prometheus-k8s-config serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/blackbox-exporter serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/kube-state-metrics serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/node-exporter serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/prometheus-adapter serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/prometheus-k8s serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/prometheus-operator serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/resource-metrics:system:auth-delegator serverside-applied
+configmap/adapter-config serverside-applied
+configmap/blackbox-exporter-configuration serverside-applied
+configmap/grafana-dashboard-alertmanager-overview serverside-applied
+configmap/grafana-dashboard-apiserver serverside-applied
+configmap/grafana-dashboard-cluster-total serverside-applied
+configmap/grafana-dashboard-controller-manager serverside-applied
+configmap/grafana-dashboard-grafana-overview serverside-applied
+configmap/grafana-dashboard-k8s-resources-cluster serverside-applied
+configmap/grafana-dashboard-k8s-resources-multicluster serverside-applied
+configmap/grafana-dashboard-k8s-resources-namespace serverside-applied
+configmap/grafana-dashboard-k8s-resources-node serverside-applied
+configmap/grafana-dashboard-k8s-resources-nodes-overview serverside-applied
+configmap/grafana-dashboard-k8s-resources-pod serverside-applied
+configmap/grafana-dashboard-k8s-resources-windows-cluster serverside-applied
+configmap/grafana-dashboard-k8s-resources-windows-namespace serverside-applied
+configmap/grafana-dashboard-k8s-resources-windows-pod serverside-applied
+configmap/grafana-dashboard-k8s-resources-workload serverside-applied
+configmap/grafana-dashboard-k8s-resources-workloads-namespace serverside-applied
+configmap/grafana-dashboard-k8s-windows-cluster-rsrc-use serverside-applied
+configmap/grafana-dashboard-k8s-windows-node-rsrc-use serverside-applied
+configmap/grafana-dashboard-kubelet serverside-applied
+configmap/grafana-dashboard-namespace-by-pod serverside-applied
+configmap/grafana-dashboard-namespace-by-workload serverside-applied
+configmap/grafana-dashboard-node-cluster-rsrc-use serverside-applied
+configmap/grafana-dashboard-node-rsrc-use serverside-applied
+configmap/grafana-dashboard-nodes serverside-applied
+configmap/grafana-dashboard-nodes-aix serverside-applied
+configmap/grafana-dashboard-nodes-darwin serverside-applied
+configmap/grafana-dashboard-persistentvolumesusage serverside-applied
+configmap/grafana-dashboard-pod-total serverside-applied
+configmap/grafana-dashboard-prometheus serverside-applied
+configmap/grafana-dashboard-prometheus-remote-write serverside-applied
+configmap/grafana-dashboard-proxy serverside-applied
+configmap/grafana-dashboard-scheduler serverside-applied
+configmap/grafana-dashboard-workload-total serverside-applied
+configmap/grafana-dashboards serverside-applied
+secret/alertmanager-main serverside-applied
+secret/grafana-config serverside-applied
+secret/grafana-datasources serverside-applied
+service/kube-controller-manager serverside-applied
+service/kube-scheduler serverside-applied
+service/alertmanager-main serverside-applied
+service/blackbox-exporter serverside-applied
+service/grafana serverside-applied
+service/kube-state-metrics serverside-applied
+service/node-exporter serverside-applied
+service/prometheus-adapter serverside-applied
+service/prometheus-k8s serverside-applied
+service/prometheus-operator serverside-applied
+deployment.apps/blackbox-exporter serverside-applied
+deployment.apps/grafana serverside-applied
+deployment.apps/kube-state-metrics serverside-applied
+deployment.apps/prometheus-adapter serverside-applied
+deployment.apps/prometheus-operator serverside-applied
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io serverside-applied
+daemonset.apps/node-exporter serverside-applied
+alertmanager.monitoring.coreos.com/main serverside-applied
+prometheus.monitoring.coreos.com/k8s serverside-applied
+prometheusrule.monitoring.coreos.com/alertmanager-main-rules serverside-applied
+prometheusrule.monitoring.coreos.com/grafana-rules serverside-applied
+prometheusrule.monitoring.coreos.com/kube-prometheus-rules serverside-applied
+prometheusrule.monitoring.coreos.com/kube-state-metrics-rules serverside-applied
+prometheusrule.monitoring.coreos.com/kubernetes-monitoring-rules serverside-applied
+prometheusrule.monitoring.coreos.com/node-exporter-rules serverside-applied
+prometheusrule.monitoring.coreos.com/prometheus-k8s-prometheus-rules serverside-applied
+prometheusrule.monitoring.coreos.com/prometheus-operator-rules serverside-applied
+servicemonitor.monitoring.coreos.com/alertmanager-main serverside-applied
+servicemonitor.monitoring.coreos.com/blackbox-exporter serverside-applied
+servicemonitor.monitoring.coreos.com/coredns serverside-applied
+servicemonitor.monitoring.coreos.com/grafana serverside-applied
+servicemonitor.monitoring.coreos.com/kube-apiserver serverside-applied
+servicemonitor.monitoring.coreos.com/kube-controller-manager serverside-applied
+servicemonitor.monitoring.coreos.com/kube-scheduler serverside-applied
+servicemonitor.monitoring.coreos.com/kube-state-metrics serverside-applied
+servicemonitor.monitoring.coreos.com/kubelet serverside-applied
+servicemonitor.monitoring.coreos.com/node-exporter serverside-applied
+servicemonitor.monitoring.coreos.com/prometheus-adapter serverside-applied
+servicemonitor.monitoring.coreos.com/prometheus-k8s serverside-applied
+servicemonitor.monitoring.coreos.com/prometheus-operator serverside-applied
+ingress.networking.k8s.io/grafana serverside-applied
+networkpolicy.networking.k8s.io/alertmanager-main serverside-applied
+networkpolicy.networking.k8s.io/blackbox-exporter serverside-applied
+networkpolicy.networking.k8s.io/grafana serverside-applied
+networkpolicy.networking.k8s.io/kube-state-metrics serverside-applied
+networkpolicy.networking.k8s.io/node-exporter serverside-applied
+networkpolicy.networking.k8s.io/prometheus-adapter serverside-applied
+networkpolicy.networking.k8s.io/prometheus-k8s serverside-applied
+networkpolicy.networking.k8s.io/prometheus-operator serverside-applied
+
+=== Ждём готовности
+deployment "prometheus-operator" successfully rolled out
+Waiting for deployment "grafana" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "grafana" rollout to finish: 1 old replicas are pending termination...
+deployment "grafana" successfully rolled out
+deployment "kube-state-metrics" successfully rolled out
+daemon set "node-exporter" successfully rolled out
+statefulset.apps/prometheus-k8s condition met
+statefulset rolling update complete 1 pods at revision prometheus-k8s-c79b46758...
+statefulset.apps/alertmanager-main condition met
+statefulset rolling update complete 1 pods at revision alertmanager-main-f4b9f7dd6...
+NAMESPACE      NAME                                  READY   STATUS    RESTARTS      AGE
+kube-flannel   kube-flannel-ds-7rw9v                 1/1     Running   0             21m
+kube-flannel   kube-flannel-ds-9wgj5                 1/1     Running   0             20m
+kube-flannel   kube-flannel-ds-dm4ln                 1/1     Running   2 (19m ago)   20m
+kube-system    coredns-559f6c778d-bgncs              1/1     Running   0             21m
+kube-system    coredns-559f6c778d-f5z7f              1/1     Running   0             21m
+kube-system    etcd-cp-1                             1/1     Running   0             21m
+kube-system    kube-apiserver-cp-1                   1/1     Running   0             21m
+kube-system    kube-controller-manager-cp-1          1/1     Running   0             21m
+kube-system    kube-proxy-gsbj4                      1/1     Running   0             21m
+kube-system    kube-proxy-ltjql                      1/1     Running   0             20m
+kube-system    kube-proxy-s5w7r                      1/1     Running   0             20m
+kube-system    kube-scheduler-cp-1                   1/1     Running   1 (21m ago)   21m
+monitoring     alertmanager-main-0                   2/2     Running   0             16m
+monitoring     blackbox-exporter-7f85b7645c-f98ld    3/3     Running   0             16m
+monitoring     grafana-5b4cc9c74f-4m7ps              2/2     Running   0             58s
+monitoring     kube-state-metrics-6996df97fd-sv5fq   3/3     Running   0             16m
+monitoring     node-exporter-4gs4q                   2/2     Running   0             16m
+monitoring     node-exporter-k2ns7                   2/2     Running   0             16m
+monitoring     node-exporter-qdkdb                   2/2     Running   0             16m
+monitoring     prometheus-adapter-5674788c94-qghgj   1/1     Running   0             16m
+monitoring     prometheus-k8s-0                      2/2     Running   0             16m
+monitoring     prometheus-operator-c87bbcf8d-gbbpg   2/2     Running   0             16m
+traefik        traefik-gb7pj                         1/1     Running   0             17m
+traefik        traefik-mgfkd                         1/1     Running   0             17m

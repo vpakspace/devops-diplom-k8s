@@ -1,0 +1,4 @@
+# kubeconfig деплоера и пароли лежат в ~/.yc/diplom, не здесь
+*kubeconfig*
+*password*
+*.env

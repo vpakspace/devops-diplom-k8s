@@ -1,0 +1,42 @@
+# Ingress-контроллер: по поду на каждом worker'е, порт 80 ноды → Traefik.
+# Снаружи трафик приносит сетевой балансировщик Yandex Cloud (создаёт Terraform).
+deployment:
+  kind: DaemonSet
+
+# hostPort занят, поэтому новый под стартует только после остановки старого.
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 0
+
+nodeSelector:
+  node-role.kubernetes.io/worker: ""
+
+ports:
+  web:
+    hostPort: 80
+  websecure:
+    enabled: false # домена и сертификата нет, задание требует HTTP на 80
+
+service:
+  enabled: false # LoadBalancer-сервис без cloud controller manager не получил бы адрес
+
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+
+providers:
+  kubernetesCRD:
+    enabled: true
+  kubernetesIngress:
+    enabled: true
+    publishedService:
+      enabled: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 192Mi

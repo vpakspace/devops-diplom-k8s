@@ -1,0 +1,61 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# kube-prometheus: Prometheus Operator, Prometheus, Alertmanager, Grafana с дашбордами,
+# node-exporter, kube-state-metrics. Release-0.19 поддерживает Kubernetes 1.35–1.37.
+resources:
+  - https://github.com/prometheus-operator/kube-prometheus?ref=v0.19.0&timeout=180s
+  - control-plane-services.yaml
+  - grafana-ingress.yaml
+
+patches:
+  # Два небольших worker'а: по одной реплике вместо двух-трёх.
+  - target: {kind: Prometheus, name: k8s}
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target: {kind: Alertmanager, name: main}
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target: {kind: Deployment, name: prometheus-adapter}
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  # PDB с minAvailable: 1 при одной реплике только заблокировал бы drain.
+  - target: {kind: PodDisruptionBudget, name: "prometheus-k8s|alertmanager-main|prometheus-adapter"}
+    patch: |-
+      $patch: delete
+      apiVersion: policy/v1
+      kind: PodDisruptionBudget
+      metadata:
+        name: unused
+  # Grafana за Traefik по пути /grafana, пароль администратора — из Secret.
+  - path: patches/grafana-deployment.yaml
+  - target: {kind: ServiceMonitor, name: grafana}
+    patch: |-
+      - op: add
+        path: /spec/endpoints/0/path
+        value: /grafana/metrics
+      - op: add
+        path: /spec/endpoints/0/basicAuth
+        value:
+          username: {name: grafana-metrics, key: username}
+          password: {name: grafana-metrics, key: password}
+  # Flannel сетевые политики не применяет, но правило для Traefik должно быть верным
+  # и на CNI, который применяет.
+  - target: {kind: NetworkPolicy, name: grafana}
+    patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik
+          ports:
+            - port: 3000
+              protocol: TCP

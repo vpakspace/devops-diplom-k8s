@@ -1,0 +1,23 @@
+== Ноды и поды
+OK    нод Ready: 3
+OK    все поды во всех namespace запущены и готовы
+OK    Traefik на worker-нодах: 2/2
+OK    node-exporter на всех нодах: 3/3
+== Мониторинг
+OK    все цели Prometheus доступны: 33
+      jobs: alertmanager-main, apiserver, blackbox-exporter, grafana, kube-controller-manager, kube-dns, kube-scheduler, kube-state-metrics, kubelet, node-exporter, prometheus-adapter, prometheus-k8s, prometheus-operator
+      активные алерты: CPUThrottlingHigh, InfoInhibitor, Watchdog (Watchdog горит всегда — проверка самого алертинга)
+== Доступ снаружи (порт 80)
+OK    Grafana /api/health: 200
+OK    Grafana без пароля: 401
+OK    вход admin, дашбордов: 33
+OK    Grafana /metrics без пароля: 401
+OK    учётка viewer для проверяющего, роль: Viewer
+OK    viewer не видит настройки сервера: 403
+OK    приложение /: 200
+      версия приложения: v1.0.0
+== Права деплоера CI
+OK    обновлять deployments в app: yes
+OK    удалять deployments в app: no
+OK    читать secrets в app: no
+OK    видеть поды kube-system: no

@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  template:
+    spec:
+      containers:
+        - name: grafana
+          env:
+            - name: GF_SERVER_ROOT_URL
+              value: "%(protocol)s://%(domain)s/grafana/"
+            - name: GF_SERVER_SERVE_FROM_SUB_PATH
+              value: "true"
+            - name: GF_SECURITY_ADMIN_USER
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: admin-user}
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: admin-password}
+            # /grafana/metrics виден из интернета вместе с остальной Grafana
+            - name: GF_METRICS_BASIC_AUTH_USERNAME
+              valueFrom:
+                secretKeyRef: {name: grafana-metrics, key: username}
+            - name: GF_METRICS_BASIC_AUTH_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-metrics, key: password}
+          readinessProbe:
+            httpGet:
+              path: /grafana/api/health
+              port: http
+        # Учётная запись только на просмотр — для проверяющего. Grafana хранит пользователей
+        # в emptyDir, поэтому после пересоздания пода sidecar заводит её заново.
+        - name: viewer-user
+          image: curlimages/curl:8.24.0
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              api=http://127.0.0.1:3000/grafana/api
+              while true; do
+                if curl -sf -o /dev/null -u "$ADMIN_USER:$ADMIN_PASSWORD" "$api/users/lookup?loginOrEmail=$VIEWER_USER"; then
+                  sleep 300
+                else
+                  curl -sf -o /dev/null -u "$ADMIN_USER:$ADMIN_PASSWORD" -H 'Content-Type: application/json' \
+                    -d "{\"name\":\"Viewer\",\"login\":\"$VIEWER_USER\",\"password\":\"$VIEWER_PASSWORD\"}" \
+                    "$api/admin/users" && echo "создана учётная запись $VIEWER_USER"
+                  sleep 10
+                fi
+              done
+          env:
+            - name: ADMIN_USER
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: admin-user}
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: admin-password}
+            - name: VIEWER_USER
+              valueFrom:
+                secretKeyRef: {name: grafana-viewer, key: username}
+            - name: VIEWER_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-viewer, key: password}
+          resources:
+            requests: {cpu: 2m, memory: 8Mi}
+            limits: {memory: 32Mi}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
