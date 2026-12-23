@@ -1,7 +1,8 @@
 == Ноды и поды
 OK    нод Ready: 3
 OK    все поды во всех namespace запущены и готовы
-OK    Traefik на worker-нодах: 2/2
+OK    ни один контейнер не убивался по памяти
+OK    Traefik на control plane: 1/1
 OK    node-exporter на всех нодах: 3/3
 == Мониторинг
 OK    все цели Prometheus доступны: 33
@@ -10,12 +11,15 @@ OK    все цели Prometheus доступны: 33
 == Доступ снаружи (порт 80)
 OK    Grafana /api/health: 200
 OK    Grafana без пароля: 401
-OK    вход admin, дашбордов: 33
 OK    Grafana /metrics без пароля: 401
 OK    учётка viewer для проверяющего, роль: Viewer
 OK    viewer не видит настройки сервера: 403
+OK    viewer видит дашбордов: 33
+OK    Grafana получает данные из Prometheus: count(up) = 30
 OK    приложение /: 200
-      версия приложения: v1.0.0
+      версия приложения: v1.0.2
+== Метаданные ВМ
+OK    из пода на control plane metadata недоступна
 == Права деплоера CI
 OK    обновлять deployments в app: yes
 OK    удалять deployments в app: no

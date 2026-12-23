@@ -2,7 +2,7 @@
 === Traefik
 Release "traefik" has been upgraded. Happy Helming!
 NAME: traefik
-LAST DEPLOYED: Wed Dec 23 17:09:38 2026
+LAST DEPLOYED: Wed Dec 23 20:04:42 2026
 NAMESPACE: traefik
 STATUS: deployed
 REVISION: 2
@@ -36,10 +36,9 @@ customresourcedefinition.apiextensions.k8s.io/servicemonitors.monitoring.coreos.
 customresourcedefinition.apiextensions.k8s.io/prometheusrules.monitoring.coreos.com condition met
 
 === Пароли Grafana
-secret/grafana-admin unchanged
-пароль для viewer сгенерирован и сохранён в /home/vladspace/.yc/diplom/grafana-viewer-password
+пароль для admin сгенерирован и сохранён в /home/vladspace/.yc/diplom/grafana-admin-password
+secret/grafana-admin created
 secret/grafana-viewer created
-пароль для prometheus сгенерирован и сохранён в /home/vladspace/.yc/diplom/grafana-metrics-password
 secret/grafana-metrics created
 
 === kube-prometheus
@@ -176,38 +175,39 @@ networkpolicy.networking.k8s.io/prometheus-k8s serverside-applied
 networkpolicy.networking.k8s.io/prometheus-operator serverside-applied
 
 === Ждём готовности
+Waiting for deployment "prometheus-operator" rollout to finish: 0 of 1 updated replicas are available...
 deployment "prometheus-operator" successfully rolled out
-Waiting for deployment "grafana" rollout to finish: 1 old replicas are pending termination...
-Waiting for deployment "grafana" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "grafana" rollout to finish: 0 of 1 updated replicas are available...
 deployment "grafana" successfully rolled out
 deployment "kube-state-metrics" successfully rolled out
+Waiting for daemon set "node-exporter" rollout to finish: 2 of 3 updated pods are available...
 daemon set "node-exporter" successfully rolled out
 statefulset.apps/prometheus-k8s condition met
+Waiting for 1 pods to be ready...
 statefulset rolling update complete 1 pods at revision prometheus-k8s-c79b46758...
 statefulset.apps/alertmanager-main condition met
 statefulset rolling update complete 1 pods at revision alertmanager-main-f4b9f7dd6...
-NAMESPACE      NAME                                  READY   STATUS    RESTARTS      AGE
-kube-flannel   kube-flannel-ds-7rw9v                 1/1     Running   0             21m
-kube-flannel   kube-flannel-ds-9wgj5                 1/1     Running   0             20m
-kube-flannel   kube-flannel-ds-dm4ln                 1/1     Running   2 (19m ago)   20m
-kube-system    coredns-559f6c778d-bgncs              1/1     Running   0             21m
-kube-system    coredns-559f6c778d-f5z7f              1/1     Running   0             21m
-kube-system    etcd-cp-1                             1/1     Running   0             21m
-kube-system    kube-apiserver-cp-1                   1/1     Running   0             21m
-kube-system    kube-controller-manager-cp-1          1/1     Running   0             21m
-kube-system    kube-proxy-gsbj4                      1/1     Running   0             21m
-kube-system    kube-proxy-ltjql                      1/1     Running   0             20m
-kube-system    kube-proxy-s5w7r                      1/1     Running   0             20m
-kube-system    kube-scheduler-cp-1                   1/1     Running   1 (21m ago)   21m
-monitoring     alertmanager-main-0                   2/2     Running   0             16m
-monitoring     blackbox-exporter-7f85b7645c-f98ld    3/3     Running   0             16m
-monitoring     grafana-5b4cc9c74f-4m7ps              2/2     Running   0             58s
-monitoring     kube-state-metrics-6996df97fd-sv5fq   3/3     Running   0             16m
-monitoring     node-exporter-4gs4q                   2/2     Running   0             16m
-monitoring     node-exporter-k2ns7                   2/2     Running   0             16m
-monitoring     node-exporter-qdkdb                   2/2     Running   0             16m
-monitoring     prometheus-adapter-5674788c94-qghgj   1/1     Running   0             16m
-monitoring     prometheus-k8s-0                      2/2     Running   0             16m
-monitoring     prometheus-operator-c87bbcf8d-gbbpg   2/2     Running   0             16m
-traefik        traefik-gb7pj                         1/1     Running   0             17m
-traefik        traefik-mgfkd                         1/1     Running   0             17m
+NAMESPACE      NAME                                  READY   STATUS    RESTARTS        AGE
+kube-flannel   kube-flannel-ds-d6w6k                 1/1     Running   0               9m25s
+kube-flannel   kube-flannel-ds-p9l79                 1/1     Running   0               8m59s
+kube-flannel   kube-flannel-ds-vjn68                 1/1     Running   0               8m57s
+kube-system    coredns-559f6c778d-fd588              1/1     Running   0               9m25s
+kube-system    coredns-559f6c778d-hz8bk              1/1     Running   0               9m25s
+kube-system    etcd-cp-1                             1/1     Running   0               10m
+kube-system    kube-apiserver-cp-1                   1/1     Running   0               10m
+kube-system    kube-controller-manager-cp-1          1/1     Running   2 (5m38s ago)   10m
+kube-system    kube-proxy-6n6vv                      1/1     Running   0               9m25s
+kube-system    kube-proxy-87zw9                      1/1     Running   0               8m59s
+kube-system    kube-proxy-blzwh                      1/1     Running   0               8m57s
+kube-system    kube-scheduler-cp-1                   1/1     Running   2 (5m36s ago)   10m
+monitoring     alertmanager-main-0                   2/2     Running   0               82s
+monitoring     blackbox-exporter-7f85b7645c-ckrg2    3/3     Running   0               2m16s
+monitoring     grafana-5ff54bd6c7-4x2q5              2/2     Running   0               2m16s
+monitoring     kube-state-metrics-6996df97fd-wl2bf   3/3     Running   0               2m16s
+monitoring     node-exporter-477sk                   2/2     Running   0               2m14s
+monitoring     node-exporter-9nrfx                   2/2     Running   0               2m14s
+monitoring     node-exporter-gdqdt                   2/2     Running   0               2m14s
+monitoring     prometheus-adapter-5674788c94-88g9l   1/1     Running   0               2m15s
+monitoring     prometheus-k8s-0                      2/2     Running   0               80s
+monitoring     prometheus-operator-c87bbcf8d-8fh8p   2/2     Running   0               2m15s
+traefik        traefik-97468                         1/1     Running   0               6m18s
